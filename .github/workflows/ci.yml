@@ -33,6 +33,11 @@ jobs:
           node-version: '22'
           cache: npm
 
+      # Un lockfile regenerado en Windows puede restringir por os una dependencia no opcional
+      # y romper npm ci con EBADPLATFORM. Se comprueba antes para dar un error claro.
+      - name: Check lockfile platform restrictions
+        run: node scripts/check-lockfile-platform.mjs
+
       - name: Install dependencies
         run: npm ci
 
