@@ -8,6 +8,12 @@ updates:
     open-pull-requests-limit: 10
     # Agrupar actualizaciones menores
     groups:
+      # Los paquetes @angular/* fijan por peer la versión exacta de sus hermanos:
+      # deben subir juntos o npm ci falla con ERESOLVE. Va primero porque Dependabot
+      # asigna cada dependencia al primer grupo que coincide.
+      angular:
+        patterns:
+          - "@angular/*"
       development-dependencies:
         dependency-type: "development"
         update-types:
